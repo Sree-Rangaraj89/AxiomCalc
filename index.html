@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AxiomCalc - Advanced Scientific Calculator with Graphing and Unit Conversion">
+    <meta name="theme-color" content="#0a0e27">
+    <title>AxiomCalc - Scientific Calculator</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.jpg">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Chart.js for Graphing -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <img src="logo.jpg" alt="AxiomCalc Logo" class="splash-logo">
+            <div class="splash-text">AxiomCalc</div>
+	    <div class="owner"><center>Made by Sree Rangaraj K</center></div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="main-app" class="main-app hidden">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="header-left">
+                <img src="assets/logo.jpg" alt="AxiomCalc" class="app-logo">
+                <span class="app-title">AxiomCalc</span>
+            </div>
+            <div class="header-center">
+                <div class="datetime-display">
+                    <span id="current-time">00:00:00</span>
+                    <span id="current-date">Loading...</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                    <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <button class="nav-btn active" data-page="calculator">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                    <line x1="8" y1="6" x2="16" y2="6"/>
+                    <line x1="8" y1="10" x2="16" y2="10"/>
+                    <line x1="8" y1="14" x2="16" y2="14"/>
+                    <line x1="8" y1="18" x2="16" y2="18"/>
+                </svg>
+                Calculator
+            </button>
+            <button class="nav-btn" data-page="graph">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="3 17 9 11 13 15 21 7"/>
+                </svg>
+                Graph
+            </button>
+            <button class="nav-btn" data-page="converter">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                </svg>
+                Converter
+            </button>
+            <button class="nav-btn" data-page="settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 1v6m0 6v6m9.22-15.78l-4.24 4.24m-5.96 5.96l-4.24 4.24M23 12h-6m-6 0H1m20.78 9.22l-4.24-4.24m-5.96-5.96l-4.24-4.24"/>
+                </svg>
+                Settings
+            </button>
+            <button class="nav-btn" data-page="about">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                About
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Calculator Page -->
+            <section id="calculator-page" class="page active">
+                <div class="calculator-container">
+                    <!-- Calculator Display -->
+                    <div class="calculator-display">
+                        <div class="display-expression" id="expression">0</div>
+                        <div class="display-result" id="result">0</div>
+                        <div class="display-actions">
+                            <button class="display-btn" id="copy-btn" title="Copy Result">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                </svg>
+                            </button>
+                            <button class="display-btn" id="voice-btn" title="Voice Input">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                                    <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mode Toggle -->
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" id="basic-mode">Basic</button>
+                        <button class="mode-btn" id="scientific-mode">Scientific</button>
+                    </div>
+
+                    <!-- Memory Display -->
+                    <div class="memory-display" id="memory-display">
+                        M: <span id="memory-value">0</span>
+                    </div>
+
+                    <!-- Calculator Buttons -->
+                    <div class="calculator-buttons" id="calculator-buttons">
+                        <!-- Basic Mode Buttons (Default) -->
+                        <div class="button-grid basic-grid">
+                            <button class="calc-btn memory-btn" data-action="mc">MC</button>
+                            <button class="calc-btn memory-btn" data-action="mr">MR</button>
+                            <button class="calc-btn memory-btn" data-action="m+">M+</button>
+                            <button class="calc-btn memory-btn" data-action="m-">M-</button>
+                            
+                            <button class="calc-btn function-btn" data-action="clear">C</button>
+                            <button class="calc-btn function-btn" data-action="backspace">⌫</button>
+                            <button class="calc-btn function-btn" data-action="%">%</button>
+                            <button class="calc-btn operator-btn" data-action="/">÷</button>
+                            
+                            <button class="calc-btn number-btn" data-action="7">7</button>
+                            <button class="calc-btn number-btn" data-action="8">8</button>
+                            <button class="calc-btn number-btn" data-action="9">9</button>
+                            <button class="calc-btn operator-btn" data-action="*">×</button>
+                            
+                            <button class="calc-btn number-btn" data-action="4">4</button>
+                            <button class="calc-btn number-btn" data-action="5">5</button>
+                            <button class="calc-btn number-btn" data-action="6">6</button>
+                            <button class="calc-btn operator-btn" data-action="-">−</button>
+                            
+                            <button class="calc-btn number-btn" data-action="1">1</button>
+                            <button class="calc-btn number-btn" data-action="2">2</button>
+                            <button class="calc-btn number-btn" data-action="3">3</button>
+                            <button class="calc-btn operator-btn" data-action="+">+</button>
+                            
+                            <button class="calc-btn number-btn" data-action="0">0</button>
+                            <button class="calc-btn number-btn" data-action=".">.</button>
+                            <button class="calc-btn function-btn" data-action="sqrt">√</button>
+                            <button class="calc-btn equals-btn" data-action="=">=</button>
+                        </div>
+
+                        <!-- Scientific Mode Buttons (Hidden by default) -->
+                        <div class="button-grid scientific-grid hidden">
+                            <button class="calc-btn function-btn" data-action="sin">sin</button>
+                            <button class="calc-btn function-btn" data-action="cos">cos</button>
+                            <button class="calc-btn function-btn" data-action="tan">tan</button>
+                            <button class="calc-btn function-btn" data-action="log">log</button>
+                            <button class="calc-btn function-btn" data-action="ln">ln</button>
+                            
+                            <button class="calc-btn function-btn" data-action="pi">π</button>
+                            <button class="calc-btn function-btn" data-action="e">e</button>
+                            <button class="calc-btn function-btn" data-action="x^2">x²</button>
+                            <button class="calc-btn function-btn" data-action="x^3">x³</button>
+                            <button class="calc-btn function-btn" data-action="x^y">xʸ</button>
+                            
+                            <button class="calc-btn function-btn" data-action="(">(</button>
+                            <button class="calc-btn function-btn" data-action=")">)</button>
+                            <button class="calc-btn function-btn" data-action="exp">exp</button>
+                            <button class="calc-btn function-btn" data-action="abs">|x|</button>
+                            <button class="calc-btn function-btn" data-action="1/x">1/x</button>
+
+                            <button class="calc-btn memory-btn" data-action="mc">MC</button>
+                            <button class="calc-btn memory-btn" data-action="mr">MR</button>
+                            <button class="calc-btn memory-btn" data-action="m+">M+</button>
+                            <button class="calc-btn memory-btn" data-action="m-">M-</button>
+                            <button class="calc-btn function-btn" data-action="clear">C</button>
+                            
+                            <button class="calc-btn number-btn" data-action="7">7</button>
+                            <button class="calc-btn number-btn" data-action="8">8</button>
+                            <button class="calc-btn number-btn" data-action="9">9</button>
+                            <button class="calc-btn operator-btn" data-action="/">÷</button>
+                            <button class="calc-btn function-btn" data-action="backspace">⌫</button>
+                            
+                            <button class="calc-btn number-btn" data-action="4">4</button>
+                            <button class="calc-btn number-btn" data-action="5">5</button>
+                            <button class="calc-btn number-btn" data-action="6">6</button>
+                            <button class="calc-btn operator-btn" data-action="*">×</button>
+                            <button class="calc-btn function-btn" data-action="%">%</button>
+                            
+                            <button class="calc-btn number-btn" data-action="1">1</button>
+                            <button class="calc-btn number-btn" data-action="2">2</button>
+                            <button class="calc-btn number-btn" data-action="3">3</button>
+                            <button class="calc-btn operator-btn" data-action="-">−</button>
+                            <button class="calc-btn function-btn" data-action="sqrt">√</button>
+                            
+                            <button class="calc-btn number-btn span-2" data-action="0">0</button>
+                            <button class="calc-btn number-btn" data-action=".">.</button>
+                            <button class="calc-btn operator-btn" data-action="+">+</button>
+                            <button class="calc-btn equals-btn" data-action="=">=</button>
+                        </div>
+                    </div>
+
+                    <!-- History Panel -->
+                    <div class="history-panel" id="history-panel">
+                        <div class="history-header">
+                            <h3>History</h3>
+                            <button class="clear-history-btn" id="clear-history">Clear</button>
+                        </div>
+                        <div class="history-list" id="history-list">
+                            <div class="history-empty">No calculations yet</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Graph Page -->
+            <section id="graph-page" class="page">
+                <div class="graph-container">
+                    <h2 class="page-title">Graph Plotter</h2>
+                    <div class="graph-input-section">
+                        <div class="input-group">
+                            <label for="equation-input">Enter Equation (e.g., x^2, sin(x), 2*x+3):</label>
+                            <input type="text" id="equation-input" placeholder="x^2" value="x^2">
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="x-min">X Min:</label>
+                                <input type="number" id="x-min" value="-10">
+                            </div>
+                            <div class="input-group">
+                                <label for="x-max">X Max:</label>
+                                <input type="number" id="x-max" value="10">
+                            </div>
+                        </div>
+                        <button class="primary-btn" id="plot-graph">Plot Graph</button>
+                    </div>
+                    <div class="graph-canvas-container">
+                        <canvas id="graph-canvas"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Converter Page -->
+            <section id="converter-page" class="page">
+                <div class="converter-container">
+                    <h2 class="page-title">Unit Converter</h2>
+                    
+                    <div class="converter-tabs">
+                        <button class="converter-tab active" data-converter="length">Length</button>
+                        <button class="converter-tab" data-converter="weight">Weight</button>
+                        <button class="converter-tab" data-converter="temperature">Temperature</button>
+                    </div>
+
+                    <!-- Length Converter -->
+                    <div class="converter-content active" id="length-converter">
+                        <div class="converter-row">
+                            <div class="converter-input-group">
+                                <label>From:</label>
+                                <input type="number" id="length-from-value" placeholder="0" value="1">
+                                <select id="length-from-unit">
+                                    <option value="m">Meters</option>
+                                    <option value="km">Kilometers</option>
+                                    <option value="cm">Centimeters</option>
+                                    <option value="mm">Millimeters</option>
+                                    <option value="mi">Miles</option>
+                                    <option value="yd">Yards</option>
+                                    <option value="ft">Feet</option>
+                                    <option value="in">Inches</option>
+                                </select>
+                            </div>
+                            <div class="converter-swap">
+                                <button class="swap-btn" data-converter="length">⇄</button>
+                            </div>
+                            <div class="converter-input-group">
+                                <label>To:</label>
+                                <input type="number" id="length-to-value" placeholder="0" readonly>
+                                <select id="length-to-unit">
+                                    <option value="m">Meters</option>
+                                    <option value="km">Kilometers</option>
+                                    <option value="cm">Centimeters</option>
+                                    <option value="mm">Millimeters</option>
+                                    <option value="mi">Miles</option>
+                                    <option value="yd">Yards</option>
+                                    <option value="ft" selected>Feet</option>
+                                    <option value="in">Inches</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weight Converter -->
+                    <div class="converter-content" id="weight-converter">
+                        <div class="converter-row">
+                            <div class="converter-input-group">
+                                <label>From:</label>
+                                <input type="number" id="weight-from-value" placeholder="0" value="1">
+                                <select id="weight-from-unit">
+                                    <option value="kg">Kilograms</option>
+                                    <option value="g">Grams</option>
+                                    <option value="mg">Milligrams</option>
+                                    <option value="lb">Pounds</option>
+                                    <option value="oz">Ounces</option>
+                                    <option value="ton">Metric Tons</option>
+                                </select>
+                            </div>
+                            <div class="converter-swap">
+                                <button class="swap-btn" data-converter="weight">⇄</button>
+                            </div>
+                            <div class="converter-input-group">
+                                <label>To:</label>
+                                <input type="number" id="weight-to-value" placeholder="0" readonly>
+                                <select id="weight-to-unit">
+                                    <option value="kg">Kilograms</option>
+                                    <option value="g">Grams</option>
+                                    <option value="mg">Milligrams</option>
+                                    <option value="lb" selected>Pounds</option>
+                                    <option value="oz">Ounces</option>
+                                    <option value="ton">Metric Tons</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Temperature Converter -->
+                    <div class="converter-content" id="temperature-converter">
+                        <div class="converter-row">
+                            <div class="converter-input-group">
+                                <label>From:</label>
+                                <input type="number" id="temp-from-value" placeholder="0" value="0">
+                                <select id="temp-from-unit">
+                                    <option value="c">Celsius</option>
+                                    <option value="f">Fahrenheit</option>
+                                    <option value="k">Kelvin</option>
+                                </select>
+                            </div>
+                            <div class="converter-swap">
+                                <button class="swap-btn" data-converter="temperature">⇄</button>
+                            </div>
+                            <div class="converter-input-group">
+                                <label>To:</label>
+                                <input type="number" id="temp-to-value" placeholder="0" readonly>
+                                <select id="temp-to-unit">
+                                    <option value="c">Celsius</option>
+                                    <option value="f" selected>Fahrenheit</option>
+                                    <option value="k">Kelvin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings-page" class="page">
+                <div class="settings-container">
+                    <h2 class="page-title">Settings</h2>
+                    
+                    <div class="settings-section">
+                        <h3>Audio & Feedback</h3>
+                        <div class="setting-item">
+                            <label for="sound-toggle">Sound Effects</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="sound-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label for="vibration-toggle">Vibration</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="vibration-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Appearance</h3>
+                        <div class="setting-item">
+                            <label for="animations-toggle">Animations</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="animations-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <select id="theme-style" class="settings-select">
+                                <option value="default">Default (Cyan)</option>
+                                <option value="green">Matrix Green</option>
+                                <option value="blue">Electric Blue</option>
+                                <option value="purple">Neon Purple</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Calculator</h3>
+                        <div class="setting-item">
+                            <label for="angle-unit">Angle Unit</label>
+                            <select id="angle-unit" class="settings-select">
+                                <option value="deg">Degrees</option>
+                                <option value="rad">Radians</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="decimal-places">Decimal Places</label>
+                            <input type="number" id="decimal-places" min="0" max="10" value="10" class="settings-input">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <button class="danger-btn" id="reset-settings">Reset to Default</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Page -->
+            <section id="about-page" class="page">
+                <div class="about-container">
+                    <img src="assets/logo.jpg" alt="AxiomCalc Logo" class="about-logo">
+                    <h1 class="about-title">AxiomCalc</h1>
+                    <p class="about-version">Version 1.0.0</p>
+                    
+                    <div class="about-section">
+                        <h3>About</h3>
+                        <p>AxiomCalc is a powerful, feature-rich scientific calculator with graphing capabilities and unit conversion tools. Built with modern web technologies for a seamless experience across all devices.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h3>Features</h3>
+                        <ul class="feature-list">
+                            <li>Basic & Scientific Calculations</li>
+                            <li>Memory Functions (M+, M-, MR, MC)</li>
+                            <li>Trigonometric Functions</li>
+                            <li>Logarithmic & Exponential Operations</li>
+                            <li>Graph Plotting</li>
+                            <li>Unit Converter (Length, Weight, Temperature)</li>
+                            <li>Voice Input Support</li>
+                            <li>Keyboard Shortcuts</li>
+                            <li>Calculation History</li>
+                            <li>Dark/Light Theme</li>
+                            <li>PWA Support (Installable)</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-section">
+                        <h3>Developer</h3>
+                        <p>Developed with ❤️ by Sree Rangaraj K</p>
+                        <p>Open Source | MIT License</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h3>Keyboard Shortcuts</h3>
+                        <ul class="shortcut-list">
+                            <li><kbd>0-9</kbd> - Numbers</li>
+                            <li><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> - Operators</li>
+                            <li><kbd>Enter</kbd> - Calculate</li>
+                            <li><kbd>Backspace</kbd> - Delete</li>
+                            <li><kbd>Escape</kbd> - Clear</li>
+                            <li><kbd>.</kbd> - Decimal point</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-links">
+                        <a href="https://github.com" target="_blank" class="about-link">GitHub</a>
+                        <a href="#" class="about-link">Documentation</a>
+                        <a href="#" class="about-link">Report Issue</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-toast" class="toast hidden">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span id="error-message"></span>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="success-toast" class="toast toast-success hidden">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span id="success-message"></span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

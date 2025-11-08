@@ -1,0 +1,35 @@
+{
+  "name": "AxiomCalc - Scientific Calculator",
+  "short_name": "AxiomCalc",
+  "description": "Advanced scientific calculator with graphing and unit conversion capabilities",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0e27",
+  "theme_color": "#00d9ff",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "productivity"],
+  "screenshots": [],
+  "features": [
+    "Basic and scientific calculations",
+    "Graph plotting",
+    "Unit conversion",
+    "Voice input",
+    "Keyboard support",
+    "Calculation history",
+    "Dark/Light theme"
+  ]
+}

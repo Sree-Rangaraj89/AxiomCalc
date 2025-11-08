@@ -1,0 +1,260 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                    AXIOMCALC SETUP GUIDE                      ║
+║                  Version 1.0.0 - Quick Start                  ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🎉 CONGRATULATIONS! AxiomCalc is ready to use!
+
+═══════════════════════════════════════════════════════════════
+
+📂 PROJECT STRUCTURE:
+
+AxiomCalc/
+├── index.html              ← Main HTML file (START HERE)
+├── manifest.json           ← PWA configuration
+├── service-worker.js       ← Offline support
+├── README.md               ← Full documentation
+├── SETUP_GUIDE.txt         ← This file
+├── css/
+│   └── style.css           ← All styles and animations
+├── js/
+│   └── script.js           ← All JavaScript logic
+├── assets/
+│   └── logo.jpg            ← Your logo
+└── sounds/                 ← (Placeholder for future sounds)
+
+═══════════════════════════════════════════════════════════════
+
+🚀 3 WAYS TO RUN AXIOMCALC:
+
+METHOD 1: Direct Browser (Simplest)
+───────────────────────────────────
+1. Double-click index.html
+2. Opens in your default browser
+3. Start using immediately!
+
+Note: Some features (PWA, voice) work best on a web server.
+
+
+METHOD 2: Local Web Server (Recommended)
+─────────────────────────────────────────
+Option A - Python (if installed):
+  cd AxiomCalc
+  python3 -m http.server 8000
+  → Open: http://localhost:8000
+
+Option B - Node.js (if installed):
+  npm install -g http-server
+  cd AxiomCalc
+  http-server -p 8000
+  → Open: http://localhost:8000
+
+Option C - PHP (if installed):
+  cd AxiomCalc
+  php -S localhost:8000
+  → Open: http://localhost:8000
+
+
+METHOD 3: Install as Desktop/Mobile App (PWA)
+──────────────────────────────────────────────
+1. Open AxiomCalc in Chrome/Edge/Safari
+2. Look for "Install" icon in address bar (⊕)
+3. Click "Install AxiomCalc"
+4. Launch from desktop/home screen!
+
+═══════════════════════════════════════════════════════════════
+
+✨ KEY FEATURES:
+
+CALCULATOR:
+• Basic & Scientific modes
+• Memory functions (M+, M-, MR, MC)
+• Trigonometry (sin, cos, tan)
+• Logarithms (log, ln)
+• Constants (π, e)
+• Power operations (x², x³, xʸ)
+• History tracking
+
+GRAPH PLOTTER:
+• Plot equations (e.g., x^2, sin(x))
+• Adjustable ranges
+• Interactive charts
+
+UNIT CONVERTER:
+• Length (meters, feet, miles, etc.)
+• Weight (kg, lbs, oz, etc.)
+• Temperature (C, F, K)
+
+EXTRAS:
+• Voice input (🎤)
+• Keyboard shortcuts
+• Dark/Light themes
+• Multiple color schemes
+• Sound & vibration feedback
+• Fully responsive design
+
+═══════════════════════════════════════════════════════════════
+
+⌨️ KEYBOARD SHORTCUTS:
+
+0-9         → Numbers
++ - * /     → Operators
+Enter       → Calculate
+Backspace   → Delete
+Escape      → Clear
+.           → Decimal
+( )         → Brackets
+%           → Percentage
+
+═══════════════════════════════════════════════════════════════
+
+🎨 CUSTOMIZATION:
+
+1. Open Settings tab (⚙️)
+2. Choose theme (Cyan/Green/Blue/Purple)
+3. Toggle sound effects
+4. Enable/disable vibration
+5. Adjust decimal precision
+6. Set angle unit (degrees/radians)
+
+All settings save automatically!
+
+═══════════════════════════════════════════════════════════════
+
+🔧 ELECTRON DESKTOP APP (Optional):
+
+Want a native desktop app? Follow these steps:
+
+1. Install Node.js and npm
+2. Install Electron:
+   npm install -g electron
+
+3. Create main.js in AxiomCalc folder:
+   const { app, BrowserWindow } = require('electron');
+   
+   function createWindow() {
+       const win = new BrowserWindow({
+           width: 1200,
+           height: 800
+       });
+       win.loadFile('index.html');
+   }
+   
+   app.whenReady().then(createWindow);
+
+4. Create package.json:
+   {
+       "name": "axiomcalc",
+       "version": "1.0.0",
+       "main": "main.js"
+   }
+
+5. Run: electron .
+
+═══════════════════════════════════════════════════════════════
+
+📝 CODE STRUCTURE:
+
+HTML (index.html):
+• Clean semantic structure
+• All pages in one file
+• Fully commented
+
+CSS (css/style.css):
+• CSS custom properties for theming
+• Smooth animations
+• Responsive media queries
+• Modular sections
+
+JavaScript (js/script.js):
+• ES6+ modern syntax
+• Modular functions
+• Well-commented
+• Event-driven architecture
+
+═══════════════════════════════════════════════════════════════
+
+🐛 TROUBLESHOOTING:
+
+Problem: Voice input not working
+Solution: Use Chrome/Edge, allow microphone permission
+
+Problem: PWA install option not showing
+Solution: Must run on HTTPS or localhost server
+
+Problem: Animations not smooth
+Solution: Disable in Settings → Toggle animations off
+
+Problem: Calculator shows "Error"
+Solution: Check expression syntax, close all brackets
+
+═══════════════════════════════════════════════════════════════
+
+🌐 BROWSER SUPPORT:
+
+✅ Chrome 90+
+✅ Edge 90+
+✅ Firefox 88+
+✅ Safari 14+
+✅ Opera 76+
+
+Recommended: Chrome or Edge for best experience
+
+═══════════════════════════════════════════════════════════════
+
+📚 LEARN MORE:
+
+• Full Documentation: README.md
+• Code Comments: Check HTML/CSS/JS files
+• Modify Themes: Edit CSS variables
+• Add Features: JavaScript is modular
+
+═══════════════════════════════════════════════════════════════
+
+🎯 QUICK TEST:
+
+1. Open the app
+2. Wait for splash screen (3 seconds)
+3. Try: 2 + 2 = 
+   Should show: 4
+4. Click Scientific mode
+5. Try: sin(30) = 
+   Should show: 0.5 (if in degrees)
+6. Navigate to Graph tab
+7. Plot: x^2
+8. Navigate to Converter tab
+9. Convert 1 meter to feet
+10. Check Settings and About pages
+
+All working? You're ready to go! 🎉
+
+═══════════════════════════════════════════════════════════════
+
+💡 PRO TIPS:
+
+• Use keyboard for faster calculations
+• Right-click history items to reuse
+• Click copy icon (📋) to copy results
+• Voice input understands natural language
+• Long-press buttons for tooltips
+• Swipe on mobile for calculator history
+
+═══════════════════════════════════════════════════════════════
+
+📧 SUPPORT:
+
+Questions? Issues? Suggestions?
+
+• Check README.md for detailed docs
+• Review code comments
+• All code is open-source and modifiable
+• Built with modern web standards
+
+═══════════════════════════════════════════════════════════════
+
+✨ ENJOY AXIOMCALC! ✨
+
+Built with ❤️ using HTML, CSS, and JavaScript
+Open Source | MIT License | Fully Customizable
+
+═══════════════════════════════════════════════════════════════
